@@ -1,8 +1,41 @@
 import Image from "next/image";
-import { FaGithub, FaLinkedin, FaJava, FaDocker, FaExternalLinkAlt } from "react-icons/fa";
-import { SiSpringboot, SiNextdotjs, SiGo, SiPostgresql, SiMongodb } from "react-icons/si";
+import { FaGithub, FaLinkedin, FaJava, FaDocker, FaReact, FaGitAlt, FaExternalLinkAlt } from "react-icons/fa";
+import { SiSpringboot, SiNextdotjs, SiPostgresql, SiTypescript, SiKotlin, SiHono, SiCloudflareworkers } from "react-icons/si";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Navbar } from "@/components/Navbar";
+import { Projects } from "@/components/Projects";
+
+const skillGroups = [
+  {
+    group: "Languages",
+    skills: [
+      { name: "TypeScript", Icon: SiTypescript, color: "text-blue-500" },
+      { name: "Java", Icon: FaJava, color: "text-orange-500" },
+      { name: "Kotlin", Icon: SiKotlin, color: "text-purple-500" },
+    ],
+  },
+  {
+    group: "Frameworks",
+    skills: [
+      { name: "Spring Boot", Icon: SiSpringboot, color: "text-green-500" },
+      { name: "Next.js", Icon: SiNextdotjs, color: "text-neutral-900 dark:text-white" },
+      { name: "React", Icon: FaReact, color: "text-cyan-500" },
+      { name: "Hono", Icon: SiHono, color: "text-orange-500" },
+    ],
+  },
+  {
+    group: "Databases",
+    skills: [{ name: "PostgreSQL", Icon: SiPostgresql, color: "text-blue-400" }],
+  },
+  {
+    group: "Tools & Cloud",
+    skills: [
+      { name: "Docker", Icon: FaDocker, color: "text-blue-500" },
+      { name: "Cloudflare Workers", Icon: SiCloudflareworkers, color: "text-orange-400" },
+      { name: "Git", Icon: FaGitAlt, color: "text-red-500" },
+    ],
+  },
+];
 
 export default function Home() {
   return (
@@ -29,7 +62,7 @@ export default function Home() {
                 <div className="lg:col-span-1 flex justify-center lg:justify-start">
                   <div className="relative group">
                     <div className="w-64 h-80 rounded-2xl overflow-hidden border-2 border-neutral-300 dark:border-gray-700 group-hover:border-neutral-400 dark:group-hover:border-gray-500 transition-all duration-300 shadow-2xl">
-                      <Image src="/graduation.png" alt="Peepat Khantharacha - Graduation Photo" width={350} height={350} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image src="/profile.jpg" alt="Peepat Khantharacha" width={800} height={1000} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                     </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl"></div>
                   </div>
@@ -68,52 +101,27 @@ export default function Home() {
           <div id="skills" className="max-w-6xl mx-auto mb-20 animate-fade-in-up scroll-mt-24" style={{ animationDelay: "0.4s" }}>
             <div className="bg-neutral-50/50 dark:bg-neutral-900/50 backdrop-blur-sm border border-neutral-300 dark:border-gray-800 rounded-2xl p-8 hover:border-neutral-400 dark:hover:border-gray-600 transition-all duration-300">
               <h2 className="text-2xl font-semibold mb-8 text-neutral-800 dark:text-gray-200 underline underline-offset-8 decoration-4 decoration-neutral-500 dark:decoration-gray-500">Skills</h2>
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-6">
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <FaJava className="text-4xl text-orange-500" />
+              <div className="space-y-8">
+                {skillGroups.map(({ group, skills }) => (
+                  <div key={group}>
+                    <h3 className="text-lg font-medium text-neutral-700 dark:text-gray-300 mb-4">{group}</h3>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-6">
+                      {skills.map(({ name, Icon, color }) => (
+                        <div key={name} className="flex flex-col items-center gap-2 group">
+                          <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
+                            <Icon className={`text-4xl ${color}`} />
+                          </div>
+                          <span className="text-sm text-center text-neutral-600 dark:text-gray-400">{name}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">Java</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <SiSpringboot className="text-4xl text-green-500" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">Spring Boot</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <SiNextdotjs className="text-4xl text-neutral-900 dark:text-white" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">Next.js</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <SiGo className="text-4xl text-cyan-400" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">Golang</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <SiPostgresql className="text-4xl text-blue-400" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">PostgreSQL</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <SiMongodb className="text-4xl text-green-400" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">MongoDB</span>
-                </div>
-                <div className="flex flex-col items-center gap-2 group">
-                  <div className="p-4 bg-neutral-200 dark:bg-neutral-800 rounded-xl group-hover:bg-neutral-300 dark:group-hover:bg-neutral-700 transition-all duration-300">
-                    <FaDocker className="text-4xl text-blue-500" />
-                  </div>
-                  <span className="text-sm text-neutral-600 dark:text-gray-400">Docker</span>
-                </div>
+                ))}
               </div>
             </div>
           </div>
+
+          <Projects />
 
           {/* Work Section */}
           <div id="work" className="max-w-6xl mx-auto mb-20 animate-fade-in-up scroll-mt-24" style={{ animationDelay: "0.6s" }}>

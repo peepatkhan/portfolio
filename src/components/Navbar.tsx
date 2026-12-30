@@ -3,6 +3,8 @@
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
 ];
 
@@ -16,7 +18,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="flex items-center gap-8">
+    <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-8">
       {navItems.map((item) => (
         <a
           key={item.href}
